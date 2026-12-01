@@ -3,6 +3,7 @@ import { ArrowDown, ArrowUpRight, Plus } from "lucide-react";
 import type { Project } from "@/content/projects";
 import { toolsForProject } from "@/content/technologies";
 import ToolBadge from "@/components/technology/ToolBadge";
+import ProjectScreenshots from "@/components/projects/ProjectScreenshots";
 
 function ProjectTopics({ project }: { project: Project }) {
   const tools = toolsForProject(project.slug);
@@ -26,7 +27,10 @@ export default function ProjectEntry({ project, index, expanded = false }: { pro
   return <article className="project-entry" id={expanded ? project.slug : undefined}>
     <ContributionMap project={project} index={index} />
     <div className="project-copy">
-      <p className="eyebrow"><span>0{index + 1}</span> {project.category}</p>
+      <p className="eyebrow">
+        <span>0{index + 1}</span>
+        {project.slug === "mpwt-project-management-system" ? <strong>{project.category}</strong> : project.category}
+      </p>
       <h3>{project.title}</h3>
       <p className="project-summary">{project.summary}</p>
       <p className="project-role">{project.role}</p>
@@ -36,6 +40,9 @@ export default function ProjectEntry({ project, index, expanded = false }: { pro
         <div className="project-detail-content"><p className="detail-date">{project.date}</p><h4>My contribution</h4><ul>{project.bullets.map(bullet => <li key={bullet}>{bullet}</li>)}</ul></div>
       </details> : <Link className="text-link" href={`/projects#${project.slug}`}>Explore project <ArrowUpRight size={18} aria-hidden="true" /></Link>}
     </div>
+    {expanded && project.screenshots?.length ? (
+      <ProjectScreenshots slug={project.slug} screenshots={project.screenshots} />
+    ) : null}
   </article>;
 }
 

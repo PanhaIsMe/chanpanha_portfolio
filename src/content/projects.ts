@@ -3,6 +3,7 @@ export type Project = {
   title: string; date: string; role: string; bullets: string[];
   slug: string; category: string; summary: string; tags: string[];
   notes: [string, string, string];
+  screenshots?: { file: string; label: string; alt: string; height: number }[];
 };
 const originalProjects = [
     {
@@ -125,6 +126,16 @@ const ministryProject: Project = {
   ],
   tags: ["NestJS", "PostgreSQL", "TypeORM", "Socket.IO", "Task workflows"],
   notes: ["Project and task APIs", "Database design", "Automatic task chat"],
+  screenshots: [
+    { file: "sign-in.png", label: "Sign-in", alt: "Sign-in form beside a nighttime cityscape", height: 510 },
+    { file: "dashboard.png", label: "Dashboard", alt: "Dashboard with task counts, project progress cards, and a calendar", height: 514 },
+    { file: "task-list.png", label: "Task list", alt: "Task list with filters, status labels, and assignees", height: 514 },
+    { file: "kanban-board.png", label: "Kanban board", alt: "Task cards grouped into columns by status", height: 516 },
+    { file: "task-details.png", label: "Task form", alt: "Task form with an attachment and assignment fields", height: 512 },
+    { file: "activities.png", label: "Activities", alt: "Activity list with progress and assigned team members", height: 514 },
+    { file: "project-overview.png", label: "Project overview", alt: "Project cards showing progress and team members", height: 518 },
+    { file: "reports.png", label: "Reports", alt: "Reporting dashboard with charts for projects and tasks", height: 516 },
+  ],
 };
 
 const taskDurationProject: Project = {
