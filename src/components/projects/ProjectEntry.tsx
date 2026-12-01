@@ -24,8 +24,13 @@ export function ContributionMap({ project, index }: { project: Project; index: n
 }
 
 export default function ProjectEntry({ project, index, expanded = false }: { project: Project; index: number; expanded?: boolean }) {
+  const contributionMap = <ContributionMap project={project} index={index} />;
   return <article className="project-entry" id={expanded ? project.slug : undefined}>
-    <ContributionMap project={project} index={index} />
+    {project.screenshots?.length ? (
+      <ProjectScreenshots slug={project.slug} screenshots={project.screenshots}>
+        {contributionMap}
+      </ProjectScreenshots>
+    ) : contributionMap}
     <div className="project-copy">
       <p className="eyebrow">
         <span>0{index + 1}</span>
@@ -40,9 +45,6 @@ export default function ProjectEntry({ project, index, expanded = false }: { pro
         <div className="project-detail-content"><p className="detail-date">{project.date}</p><h4>My contribution</h4><ul>{project.bullets.map(bullet => <li key={bullet}>{bullet}</li>)}</ul></div>
       </details> : <Link className="text-link" href={`/projects#${project.slug}`}>Explore project <ArrowUpRight size={18} aria-hidden="true" /></Link>}
     </div>
-    {expanded && project.screenshots?.length ? (
-      <ProjectScreenshots slug={project.slug} screenshots={project.screenshots} />
-    ) : null}
   </article>;
 }
 
